@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fcf9f5">
 <meta name="description" content="Convite especial para o 1º aninho da Laura.">
+<link rel="preload" as="image" href="fotos/capa.webp">
 <title>1º Aninho da Laura | Jardim Encantado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,17 +26,17 @@ button{font:inherit}
  radial-gradient(ellipse at 15% 20%,rgba(255,255,255,.9),transparent 42%),
  radial-gradient(ellipse at 85% 80%,rgba(238,224,215,.28),transparent 48%),var(--cream);overflow:hidden}
 .paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.16;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
-.envelope{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:52% 48%;background:var(--cream);transition:visibility 0s linear 1.25s}
+.envelope{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:50% 50%;background:var(--cream);transition:visibility 0s linear 1.25s}
 .flap{position:relative;min-width:0;height:100%;overflow:hidden;transition:transform 1.2s var(--ease);will-change:transform}
-.flap-left{background:linear-gradient(105deg,#fffdfb 0%,#fcf8f5 76%,#f8efed 100%);z-index:2}
-.flap-left:after{content:"";position:absolute;right:-8px;top:0;width:15px;height:100%;background:linear-gradient(90deg,rgba(196,139,159,.18),rgba(255,255,255,.75),rgba(150,105,120,.14));filter:blur(2px)}
-.flap-right{background:#fffdfa;z-index:1}
-.photos{position:absolute;inset:0;z-index:3;pointer-events:none}
-.photo{--pw:calc(var(--w,1)*clamp(58px,8.6vw,132px));position:absolute;left:min(var(--x),calc(100% - var(--pw) - 6px));top:min(var(--y),calc(100% - var(--pw)*2 - 6px));width:var(--pw);height:auto;transform:rotate(var(--r,0deg));filter:drop-shadow(0 6px 9px rgba(110,70,85,.22))}
-.fold-shadow{position:absolute;top:0;bottom:0;left:51.6%;width:14px;z-index:4;background:linear-gradient(90deg,rgba(156,111,124,.18),rgba(255,255,255,.7),rgba(196,139,159,.12));box-shadow:0 0 17px rgba(110,77,88,.12);pointer-events:none}
-.botanical{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.right-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 48%,rgba(255,255,255,.25),transparent 60%)}
-.seal-wrap{appearance:none;-webkit-appearance:none;border:0;padding:0;background:transparent;color:inherit;position:fixed;z-index:10;left:51.8%;top:46%;transform:translate(-50%,-50%);width:clamp(150px,19vw,230px);aspect-ratio:1;display:grid;place-items:center;transition:opacity .5s ease,transform .6s ease;cursor:pointer;outline:none}
+.flap-left{background:var(--cream);z-index:2}
+.flap-right{background:var(--cream);z-index:1}
+.flap:before{content:"";position:absolute;top:0;bottom:0;width:200%;background:url("fotos/capa.webp") center/cover no-repeat}
+.flap-left:before{left:0}
+.flap-right:before{left:-100%}
+@media(min-aspect-ratio:4/5){
+ .flap:before{background-size:contain;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent) center/calc(100svh*.75) 100% no-repeat;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent) center/calc(100svh*.75) 100% no-repeat}
+}
+.seal-wrap{appearance:none;-webkit-appearance:none;border:0;padding:0;background:transparent;color:inherit;position:fixed;z-index:10;left:50%;top:84%;transform:translate(-50%,-50%);width:clamp(130px,min(19vw,24svh),230px);aspect-ratio:1;display:grid;place-items:center;transition:opacity .5s ease,transform .6s ease;cursor:pointer;outline:none}
 .seal-wrap:focus-visible .seal{outline:4px solid #2f5d50;outline-offset:6px}
 .seal{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;position:relative;text-align:center;background:radial-gradient(circle at 35% 28%,#d6527f 0%,#b3325f 45%,#8a1f48 100%);box-shadow:inset 0 4px 8px rgba(255,255,255,.35),inset 0 -8px 14px rgba(60,5,28,.35),0 10px 22px rgba(120,30,65,.38),0 0 0 6px rgba(255,255,255,.9);animation:pulse 3s ease-in-out infinite}
 .seal:before{content:"";position:absolute;inset:10px;border:2px solid rgba(255,255,255,.55);border-radius:50%}
@@ -75,10 +76,8 @@ button{font:inherit}
 .petal{position:fixed;z-index:20;top:-20px;width:9px;height:13px;border-radius:80% 10% 80% 10%;background:#e8b7c5;opacity:.65;pointer-events:none;animation:fall 5s linear forwards}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(520deg);opacity:0}}
 @media(max-width:600px){
- .seal-wrap{left:52%;top:47%;width:158px}
+ .seal-wrap{left:50%;top:85%;width:150px}
  .seal-text{font-size:1.45rem}
- .photo{--pw:calc(var(--w,1)*clamp(50px,14.5vw,72px))}
- .photo.hide-sm{display:none}
  .inside{padding-top:145px;padding-bottom:145px}
  .invitation-card{padding:28px 18px}
  .actions{flex-direction:column;align-items:stretch}
@@ -134,71 +133,13 @@ button{font:inherit}
 
   <section class="envelope" id="envelope" aria-label="Capa fechada do convite">
     <div class="flap flap-left">
-      <div class="photos" aria-hidden="true">
-        <img class="photo" src="fotos/laura-01.webp" alt="" style="--x:4%;--y:3%;--r:-9deg;--w:1" loading="eager" decoding="async">
-        <img class="photo" src="fotos/laura-02.webp" alt="" style="--x:40%;--y:1%;--r:7deg;--w:0.95" loading="eager" decoding="async">
-        <img class="photo hide-sm" src="fotos/laura-03.webp" alt="" style="--x:3%;--y:35%;--r:6deg;--w:1.05" loading="eager" decoding="async">
-        <img class="photo" src="fotos/laura-04.webp" alt="" style="--x:36%;--y:34%;--r:-5deg;--w:1.12" loading="eager" decoding="async">
-        <img class="photo hide-sm" src="fotos/laura-05.webp" alt="" style="--x:55%;--y:66%;--r:8deg;--w:0.95" loading="eager" decoding="async">
-        <img class="photo" src="fotos/laura-06.webp" alt="" style="--x:3%;--y:69%;--r:-4deg;--w:1" loading="eager" decoding="async">
-        <img class="photo hide-sm" src="fotos/laura-07.webp" alt="" style="--x:30%;--y:79%;--r:5deg;--w:0.9" loading="eager" decoding="async">
-      </div>
     </div>
     <div class="flap flap-right">
-      <svg class="botanical" viewBox="0 0 500 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <g id="flower-pink">
-            <g fill="#efc1cd" stroke="#e4a9b9" stroke-width="1.2">
-              <ellipse cy="-22" rx="11" ry="22"/><ellipse cy="-22" rx="11" ry="22" transform="rotate(45)"/><ellipse cy="-22" rx="11" ry="22" transform="rotate(90)"/><ellipse cy="-22" rx="11" ry="22" transform="rotate(135)"/><ellipse cy="-22" rx="11" ry="22" transform="rotate(180)"/><ellipse cy="-22" rx="11" ry="22" transform="rotate(225)"/><ellipse cy="-22" rx="11" ry="22" transform="rotate(270)"/><ellipse cy="-22" rx="11" ry="22" transform="rotate(315)"/>
-            </g><circle r="9" fill="#e8c879"/><circle r="4" fill="#b58d59"/>
-          </g>
-          <g id="flower-yellow">
-            <g fill="#f5e4a8" stroke="#e8d28f" stroke-width="1">
-              <ellipse cy="-19" rx="10" ry="20"/><ellipse cy="-19" rx="10" ry="20" transform="rotate(60)"/><ellipse cy="-19" rx="10" ry="20" transform="rotate(120)"/><ellipse cy="-19" rx="10" ry="20" transform="rotate(180)"/><ellipse cy="-19" rx="10" ry="20" transform="rotate(240)"/><ellipse cy="-19" rx="10" ry="20" transform="rotate(300)"/>
-            </g><circle r="8" fill="#d5ad66"/>
-          </g>
-          <g id="leaf"><path d="M0 0Q-28-35-48-9Q-30 24 0 0Z" fill="#a7b598" stroke="#879b7d" stroke-width="1"/></g>
-          <g id="butterfly" stroke="#ad8294" stroke-width="1.5">
-            <path d="M0 0C-35-53-58-33-38-5C-29 9-13 12 0 0C13 12 29 9 38-5C58-33 35-53 0 0Z" fill="#f2c7d1"/>
-            <path d="M0 0C-28 5-28 39-8 28L0 0L8 28C28 39 28 5 0 0Z" fill="#f4d9df"/>
-            <path d="M0-3v38M-2-4q-12-19-18-18M2-4q12-19 18-18" fill="none"/>
-          </g>
-        </defs>
-        <rect width="500" height="1100" fill="#fffdfa"/>
-        <g opacity=".92" fill="none" stroke="#9eae91" stroke-width="3">
-          <path d="M35-20Q80 100 40 230T75 460M460-20Q390 120 450 280T410 520M80 580Q20 720 75 900T25 1120M430 620Q490 760 420 930T465 1120"/>
-          <path d="M50 115q-40-38-53-8q18 42 53 8M55 270q43-40 65-9q-22 39-65 9M440 140q-43-36-59-7q21 42 59 7M420 340q35-39 60-9q-18 43-60 9M65 760q-45-37-61-6q22 42 61 6M425 830q45-35 62-4q-18 42-62 4"/>
-        </g>
-        <g>
-          <use href="#leaf" transform="translate(45 155) rotate(25) scale(.8)"/><use href="#leaf" transform="translate(65 340) rotate(180) scale(.9)"/>
-          <use href="#leaf" transform="translate(438 215) rotate(15) scale(.9)"/><use href="#leaf" transform="translate(415 445) rotate(195)"/>
-          <use href="#leaf" transform="translate(60 820) rotate(30)"/><use href="#leaf" transform="translate(440 920) rotate(185)"/>
-          <use href="#flower-pink" transform="translate(90 65) scale(1.05)"/><use href="#flower-yellow" transform="translate(360 95) scale(1.2)"/>
-          <use href="#flower-pink" transform="translate(430 420) scale(.9)"/><use href="#flower-yellow" transform="translate(60 545) scale(.8)"/>
-          <use href="#flower-pink" transform="translate(360 760) scale(1.2)"/><use href="#flower-yellow" transform="translate(110 1010) scale(1.15)"/>
-          <use href="#flower-pink" transform="translate(445 1080) scale(.85)"/>
-          <use href="#butterfly" transform="translate(260 300) rotate(-12) scale(1.05)"/>
-          <use href="#butterfly" transform="translate(340 650) rotate(18) scale(.72)"/>
-          <use href="#butterfly" transform="translate(160 880) rotate(-15) scale(.55)"/>
-          <path d="M255 330q80 75 15 125q-38 30-2 62q36 28 6 58" fill="none" stroke="#d9a9b6" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
-          <path d="M345 685q65 60 22 100q-35 30-5 58" fill="none" stroke="#d9a9b6" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
-        </g>
-        <g fill="#e8b6c5" opacity=".85"><circle cx="160" cy="185" r="6"/><circle cx="205" cy="205" r="4"/><circle cx="315" cy="465" r="5"/><circle cx="180" cy="700" r="5"/><circle cx="285" cy="980" r="6"/></g>
-        <g fill="#b6c5d7"><circle cx="400" cy="245" r="10"/><circle cx="95" cy="390" r="8"/><circle cx="300" cy="900" r="9"/></g>
-      </svg>
-      <div class="right-wash"></div>
-      <div class="photos" aria-hidden="true">
-        <img class="photo" src="fotos/laura-08.webp" alt="" style="--x:6%;--y:3%;--r:6deg;--w:1" loading="eager" decoding="async">
-        <img class="photo hide-sm" src="fotos/laura-09.webp" alt="" style="--x:42%;--y:1%;--r:-7deg;--w:0.95" loading="eager" decoding="async">
-        <img class="photo" src="fotos/laura-10.webp" alt="" style="--x:74%;--y:5%;--r:8deg;--w:1" loading="eager" decoding="async">
-        <img class="photo" src="fotos/laura-11.webp" alt="" style="--x:80%;--y:38%;--r:-6deg;--w:1" loading="eager" decoding="async">
-        <img class="photo hide-sm" src="fotos/laura-12.webp" alt="" style="--x:50%;--y:60%;--r:7deg;--w:1" loading="eager" decoding="async">
-        <img class="photo" src="fotos/laura-13.webp" alt="" style="--x:8%;--y:72%;--r:-8deg;--w:0.95" loading="eager" decoding="async">
-        <img class="photo" src="fotos/laura-14.webp" alt="" style="--x:72%;--y:68%;--r:5deg;--w:1" loading="eager" decoding="async">
-      </div>
+      
+      
 
     </div>
-    <div class="fold-shadow"></div>
+    
   </section>
 
   <button class="seal-wrap" id="open-seal" type="button" aria-label="Abrir convite">
