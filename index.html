@@ -28,24 +28,26 @@ button{font:inherit}
 .paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.16;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
 .envelope{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:50% 50%;background:var(--cream);transition:visibility 0s linear 1.25s}
 .flap{position:relative;min-width:0;height:100%;overflow:hidden;transition:transform 1.2s var(--ease);will-change:transform}
-.flap-left{background:var(--cream);z-index:2}
-.flap-right{background:var(--cream);z-index:1}
-.flap:before{content:"";position:absolute;top:0;bottom:0;width:200%;background:url("fotos/capa.webp") 50% 28%/cover no-repeat;filter:saturate(1.2) brightness(1.06)}
-.flap:after{content:"";position:absolute;top:0;bottom:0;width:200%;background:radial-gradient(ellipse at 50% 40%,rgba(255,248,246,.22) 0%,rgba(255,240,244,.44) 60%,rgba(252,226,235,.66) 100%)}
-.flap-left:before,.flap-left:after{left:0}
-.flap-right:before,.flap-right:after{left:-100%}
+.flap-left{background:radial-gradient(circle at 6% 6%,rgba(240,196,213,.5),transparent 42%),radial-gradient(circle at 70% 100%,rgba(214,204,240,.38),transparent 50%),linear-gradient(105deg,#fffdfb 0%,#fcf8f5 80%,#f8efed 100%);z-index:2;display:flex;align-items:flex-end;padding:0 4.5vw 27vh 4.5vw}
+.flap-left:after{content:"";position:absolute;right:-8px;top:0;width:15px;height:100%;background:linear-gradient(90deg,rgba(196,139,159,.16),rgba(255,255,255,.75),rgba(150,105,120,.12));filter:blur(2px);z-index:4}
+.flap-right{background:radial-gradient(circle at 100% 0%,rgba(214,204,240,.42),transparent 45%),radial-gradient(circle at 90% 100%,rgba(240,196,213,.5),transparent 48%),var(--cream);z-index:1}
+.flap-right:before{content:"";position:absolute;inset:0;background:url("fotos/capa.webp") 50% 16%/cover no-repeat;filter:saturate(1.12) brightness(1.04);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 68%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 68%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.name-block{position:relative;z-index:2;width:100%;text-align:left}
+.name{font:clamp(4.1rem,11vw,8rem)/.9 "Alex Brush",cursive;color:var(--rose-dark);margin:0 0 12px;text-shadow:0 1px 0 rgba(255,255,255,.8);white-space:nowrap}
+.age,.date{font:700 clamp(1.05rem,2.2vw,1.65rem) "Cormorant Garamond",serif;letter-spacing:.16em;text-transform:uppercase;color:#5e3d49;margin:0 0 9px 7px}
+.age{font-size:clamp(1.35rem,3vw,2rem);letter-spacing:.14em;margin-bottom:10px}
+.date{font-size:clamp(1.05rem,2vw,1.35rem)}
 .deco{position:absolute;inset:0;z-index:3;pointer-events:none}
-.corner{position:absolute;width:clamp(135px,29vw,410px);aspect-ratio:320/420;height:auto;overflow:visible}
+.corner{position:absolute;width:clamp(125px,21vw,300px);aspect-ratio:320/420;height:auto;overflow:visible}
+.corner.sm{width:clamp(85px,11vw,160px)}
+.bfly{position:absolute;width:clamp(46px,6.5vw,92px);height:auto;overflow:visible;filter:drop-shadow(0 3px 4px rgba(120,70,90,.18))}
 .corner.tl{left:0;top:0}
 .corner.bl{left:0;bottom:0;transform:scaleY(-1)}
 .corner.tr{right:0;top:0;transform:scaleX(-1)}
 .corner.br{right:0;bottom:0;transform:scale(-1,-1)}
-.bunting{position:absolute;top:0;display:block;overflow:visible}
-.flap-left .bunting{left:0}
-.flap-right .bunting{left:-50vw}
 .wreath{position:absolute;left:-24%;top:-24%;width:148%;height:148%;overflow:visible;pointer-events:none}
 
-.seal-wrap{appearance:none;-webkit-appearance:none;border:0;padding:0;background:transparent;color:inherit;position:fixed;z-index:10;left:50%;top:84%;transform:translate(-50%,-50%);width:clamp(130px,min(19vw,24svh),230px);aspect-ratio:1;display:grid;place-items:center;transition:opacity .5s ease,transform .6s ease;cursor:pointer;outline:none}
+.seal-wrap{appearance:none;-webkit-appearance:none;border:0;padding:0;background:transparent;color:inherit;position:fixed;z-index:10;left:50%;top:46%;transform:translate(-50%,-50%);width:clamp(130px,min(19vw,24svh),230px);aspect-ratio:1;display:grid;place-items:center;transition:opacity .5s ease,transform .6s ease;cursor:pointer;outline:none}
 .seal-wrap:focus-visible .seal{outline:4px solid #2f5d50;outline-offset:6px}
 .seal{z-index:1;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;position:relative;text-align:center;background:radial-gradient(circle at 35% 28%,#d6527f 0%,#b3325f 45%,#8a1f48 100%);box-shadow:inset 0 4px 8px rgba(255,255,255,.35),inset 0 -8px 14px rgba(60,5,28,.35),0 10px 22px rgba(120,30,65,.38),0 0 0 6px rgba(255,255,255,.9);animation:pulse 3s ease-in-out infinite}
 .seal:before{content:"";position:absolute;inset:10px;border:2px solid rgba(255,255,255,.55);border-radius:50%}
@@ -85,8 +87,16 @@ button{font:inherit}
 .petal{position:fixed;z-index:20;top:-20px;width:9px;height:13px;border-radius:80% 10% 80% 10%;background:#e8b7c5;opacity:.65;pointer-events:none;animation:fall 5s linear forwards}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(520deg);opacity:0}}
 @media(max-width:600px){
- .seal-wrap{left:50%;top:85%;width:150px}
+ .flap-left{padding:0 0 9vh 6vw}
+ .name{font-size:clamp(3.3rem,14vw,5.4rem)}
+ .age{font-size:1.28rem}.date{font-size:1.05rem}
+ .flap-right:before{inset:0 0 auto 0;height:56%;background-size:175% auto;background-position:58% 0}
+ .seal-wrap{left:50%;top:63%;width:150px}
  .seal-text{font-size:1.45rem}
+ .flap-right:before{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 45%,transparent 96%);mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 45%,transparent 96%)}
+ .corner.sm.bl{display:none}
+ .corner.tr{width:96px}
+ .corner.sm.br{width:100px}
  .inside{padding-top:145px;padding-bottom:145px}
  .invitation-card{padding:28px 18px}
  .actions{flex-direction:column;align-items:stretch}
@@ -180,15 +190,22 @@ button{font:inherit}
     <div class="flap flap-left">
       <div class="deco" aria-hidden="true">
         <svg class="corner tl"><use href="#corner"/></svg>
-        <svg class="corner bl"><use href="#corner"/></svg>
-        <svg class="bunting"></svg>
+        <svg class="corner sm bl"><use href="#corner"/></svg>
+        <svg class="bfly" viewBox="-60 -50 120 100" style="left:38%;top:12%;transform:rotate(-14deg)"><use href="#butterfly"/></svg>
+        <svg class="bfly" viewBox="-60 -50 120 100" style="left:24%;top:41%;transform:rotate(16deg) scale(.7)"><use href="#butterfly"/></svg>
+      </div>
+      <div class="name-block">
+        <h2 class="name">Laura</h2>
+        <p class="age">1 aninho</p>
+        <p class="date">20 / 12 / 2026</p>
       </div>
     </div>
     <div class="flap flap-right">
       <div class="deco" aria-hidden="true">
         <svg class="corner tr"><use href="#corner"/></svg>
-        <svg class="corner br"><use href="#corner"/></svg>
-        <svg class="bunting"></svg>
+        <svg class="corner sm br"><use href="#corner"/></svg>
+        <svg class="bfly" viewBox="-60 -50 120 100" style="left:12%;top:30%;transform:rotate(14deg) scale(.8)"><use href="#butterfly"/></svg>
+        <svg class="bfly" viewBox="-60 -50 120 100" style="right:7%;top:56%;transform:rotate(-18deg) scale(.9)"><use href="#butterfly"/></svg>
       </div>
     </div>
   </section>
@@ -225,35 +242,6 @@ const phone = CONFIG.telefoneWhatsApp.replace(/\D/g, "");
 document.getElementById("whatsapp-link").href =
   phone && !phone.includes("INSERIR") ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}` : "https://wa.me/?text=" + encodeURIComponent(message);
 
-
-/* Bandeirinhas: desenhadas conforme a largura da tela */
-function drawBunting(){
-  const W = window.innerWidth, mobile = W < 600;
-  const H = mobile ? 92 : 130, swags = mobile ? 3 : 5, perSwag = mobile ? 4 : 6;
-  const sag = mobile ? 26 : 38, fw = mobile ? 30 : 44, fh = mobile ? 44 : 62;
-  const colors = ["#efb2c4","#f6df94","#bfd3e6","#bccdaa","#d3c1e8","#f3bba9"];
-  let rope = "", flags = "", c = 0;
-  for (let i = 0; i < swags; i++) {
-    const x0 = (W / swags) * i, x1 = (W / swags) * (i + 1), cx = (x0 + x1) / 2, y0 = 6, cy = y0 + sag * 2;
-    rope += `M${x0} ${y0}Q${cx} ${cy} ${x1} ${y0}`;
-    for (let k = 1; k <= perSwag; k++) {
-      const t = k / (perSwag + 1), u = 1 - t;
-      const x = u*u*x0 + 2*u*t*cx + t*t*x1, y = u*u*y0 + 2*u*t*cy + t*t*y0;
-      const dx = 2*u*(cx-x0) + 2*t*(x1-cx), dy = 2*u*(cy-y0) + 2*t*(y0-cy);
-      const a = Math.atan2(dy, dx) * 180 / Math.PI;
-      const col = colors[c++ % colors.length];
-      flags += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M${-fw/2} 0H${fw/2}L0 ${fh}Z" fill="${col}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-linejoin="round"/><circle cy="${fh*.3}" r="${fw*.09}" fill="#fff" fill-opacity=".8"/></g>`;
-    }
-  }
-  const html = `<path d="${rope}" fill="none" stroke="#a9917d" stroke-width="2" stroke-linecap="round"/>${flags}`;
-  document.querySelectorAll(".bunting").forEach(svg => {
-    svg.setAttribute("width", W); svg.setAttribute("height", H);
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = html;
-  });
-}
-drawBunting();
-let resizeTimer;
-window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawBunting, 150); });
 
 let hasOpened = false;
 sealButton.addEventListener("click", () => {
